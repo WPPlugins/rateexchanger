@@ -1,0 +1,189 @@
+/*
+ * RateExchanger.io shortcodes. Inherits the theme's font and text color;
+ * lines are translucent grey and muted text is mixed from currentColor, so
+ * both work on light and dark themes. Override --rateexchanger-accent to
+ * recolor the currency codes.
+ */
+
+.rx-rates,
+.rx-convert,
+.rx-shortcode-notice {
+	--rx-line: rgba(127, 127, 127, 0.32);
+	--rx-line-soft: rgba(127, 127, 127, 0.16);
+
+	/* Browsers without color-mix() fall back to the inherited text color. */
+	--rx-muted: color-mix(in srgb, currentcolor 72%, transparent);
+	--rx-stripe: rgba(127, 127, 127, 0.06);
+	--rx-accent: var(--rateexchanger-accent, #0b7d5e);
+}
+
+/* Rates and collection tables */
+
+.rx-rates {
+	margin: 0 0 1.5em;
+	padding: 0;
+}
+
+.rx-rates__frame {
+	overflow-x: auto;
+	border: 1px solid var(--rx-line);
+	border-radius: 10px;
+}
+
+.rx-rates .rx-rates__table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: collapse;
+	font-size: 0.95em;
+	line-height: 1.5;
+}
+
+.rx-rates__caption {
+	padding: 16px 20px;
+	border-bottom: 1px solid var(--rx-line);
+	caption-side: top;
+	text-align: start;
+}
+
+.rx-rates__title {
+	display: block;
+	font-size: 1.1em;
+	font-weight: 600;
+}
+
+.rx-rates__subtitle {
+	display: block;
+	color: var(--rx-muted);
+	font-size: 0.9em;
+}
+
+.rx-rates .rx-rates__table th,
+.rx-rates .rx-rates__table td {
+	padding: 12px 20px;
+	border: 0;
+	border-bottom: 1px solid var(--rx-line-soft);
+	background: none;
+	text-align: start;
+	vertical-align: middle;
+}
+
+.rx-rates .rx-rates__table thead th {
+	padding-top: 10px;
+	padding-bottom: 10px;
+	border-bottom-color: var(--rx-line);
+	background: var(--rx-stripe);
+	color: var(--rx-muted);
+	font-size: 0.8em;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.rx-rates .rx-rates__table tbody th {
+	font-weight: 400;
+}
+
+.rx-rates .rx-rates__table tbody tr:nth-child(even) {
+	background: var(--rx-stripe);
+}
+
+.rx-rates .rx-rates__table tbody tr:last-child > * {
+	border-bottom: 0;
+}
+
+.rx-rates .rx-rates__table .rx-rates__value {
+	font-variant-numeric: tabular-nums;
+	text-align: end;
+	white-space: nowrap;
+}
+
+.rx-rates .rx-rates__table td.rx-rates__value {
+	font-weight: 600;
+}
+
+.rx-rates__currency {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+}
+
+.rx-rates__code {
+	flex: none;
+	min-width: 34px;
+	padding: 2px 8px;
+	border-radius: 6px;
+	background: rgba(11, 125, 94, 0.08);
+	background: color-mix(in srgb, var(--rx-accent) 9%, transparent);
+	color: var(--rx-accent);
+	font-family: ui-monospace, sfmono-regular, menlo, consolas, monospace;
+	font-size: 0.85em;
+	font-weight: 700;
+	text-align: center;
+}
+
+.rx-rates .rx-rates__table .rx-rates__empty {
+	color: var(--rx-muted);
+	text-align: center;
+}
+
+.rx-rates__footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	justify-content: space-between;
+	margin-top: 10px;
+	color: var(--rx-muted);
+	font-size: 0.85em;
+}
+
+/* Conversion */
+
+.rx-convert {
+	display: inline-flex;
+	flex-direction: column;
+	gap: 4px;
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 0 0 1.5em;
+	padding: 16px 18px;
+	border: 1px solid var(--rx-line);
+	border-radius: 10px;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.5;
+	vertical-align: top;
+}
+
+.rx-convert__from,
+.rx-convert__rate,
+.rx-convert__footer {
+	color: var(--rx-muted);
+	font-size: 0.875em;
+}
+
+.rx-convert__to {
+	font-size: 1.75em;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	overflow-wrap: anywhere;
+}
+
+.rx-convert__footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 12px;
+	margin-top: 6px;
+	font-size: 0.8em;
+}
+
+/* Administrator-only notes */
+
+.rx-shortcode-notice {
+	display: block;
+	margin: 0 0 1.5em;
+	padding: 10px 14px;
+	border: 1px dashed var(--rx-line);
+	border-radius: 8px;
+	font-size: 0.9em;
+}

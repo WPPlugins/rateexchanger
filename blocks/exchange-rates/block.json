@@ -1,0 +1,64 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "rateexchanger/exchange-rates",
+	"version": "0.1.0",
+	"title": "Exchange Rates",
+	"category": "widgets",
+	"description": "Show live exchange rates, one of your collections, or a currency conversion from RateExchanger.io.",
+	"keywords": [ "currency", "exchange", "rates", "convert", "collection" ],
+	"textdomain": "rateexchanger",
+	"attributes": {
+		"type": {
+			"type": "string",
+			"enum": [ "rates", "collection", "convert" ],
+			"default": "rates"
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"description": {
+			"type": "string",
+			"default": ""
+		},
+		"hideDescription": {
+			"type": "boolean",
+			"default": false
+		},
+		"collection": {
+			"type": "string",
+			"default": ""
+		},
+		"from": {
+			"type": "string",
+			"default": ""
+		},
+		"to": {
+			"type": "string",
+			"default": ""
+		},
+		"amount": {
+			"type": "string",
+			"default": "100"
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": {
+			"text": true,
+			"background": true,
+			"link": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "rateexchanger-block-editor",
+	"style": "rateexchanger-shortcodes"
+}
